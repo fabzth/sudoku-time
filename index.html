@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#810B38">
+  <title>SUDOKU T!ME</title>
+  <link rel="icon" type="image/png" href="./images/sudoku.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <div class="wall-decor" aria-hidden="true">
+    <svg class="motif heart-a" viewBox="0 0 64 64">
+      <path fill="currentColor" d="M8 16h8V8h16v8h8V8h16v8h8v16h-8v8h-8v8h-8v8h-8v-8h-8v-8h-8V32H8z" />
+    </svg>
+    <svg class="motif spark-a" viewBox="0 0 64 64">
+      <path fill="currentColor" d="M28 0h8v20h20v8H36v20h-8V28H8v-8h20zM52 44h4v8h8v4h-8v8h-4v-8h-8v-4h8z" />
+    </svg>
+    <svg class="motif tile-a" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="4" shape-rendering="crispEdges">
+        <rect x="6" y="6" width="52" height="52" />
+        <path d="M23 6v52M40 6v52M6 23h52M6 40h52" />
+        <path stroke-width="6" d="M40 6v52M6 40h52" />
+      </g>
+      <path fill="currentColor" d="M11 11h7v7h-7zm18 18h7v7h-7zm18-18h7v7h-7z" />
+    </svg>
+    <svg class="motif heart-b" viewBox="0 0 64 64">
+      <path fill="currentColor" d="M8 16h8V8h16v8h8V8h16v8h8v16h-8v8h-8v8h-8v8h-8v-8h-8v-8h-8V32H8z" />
+    </svg>
+    <svg class="motif spark-b" viewBox="0 0 64 64">
+      <path fill="currentColor" d="M28 0h8v20h20v8H36v20h-8V28H8v-8h20z" />
+    </svg>
+    <svg class="motif tile-b" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="4" shape-rendering="crispEdges">
+        <rect x="8" y="8" width="48" height="48" />
+        <path d="M24 8v48M40 8v48M8 24h48M8 40h48" />
+        <path stroke-width="6" d="M40 8v48M8 24h48" />
+      </g>
+    </svg>
+  </div>
+  <div id="cairo-sudoku">
+
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-content">
+        <p class="welcome-kicker">A LITTLE BRAIN QUEST</p>
+        <h1 id="welcome-title">WELCOME TO<br>SUDOKU T!ME</h1>
+        <p class="welcome-copy">Take a breath, pick your level, and fill the board one square at a time.<br>Your next
+          cozy
+          puzzle break starts here.</p>
+        <button class="start-btn" type="button">▶ &nbsp; START GAME</button>
+        <p class="welcome-hint">BEGINNER INSTRUCTIONS INCLUDED · NO RUSH</p>
+      </div>
+    </section>
+    <main class="game" aria-label="Pixel theme Sudoku game" hidden>
+      <header class="top">
+        <div class="brand">
+          <div>
+            <h1>SUDOKU T!ME</h1>
+          </div>
+        </div>
+        <button class="theme-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false">☾ DARK
+          MODE</button>
+      </header>
+      <div class="meta">
+        <div class="top-stats" aria-label="Game progress">
+          <div class="mini-stat"><span class="mini-label">TIME</span><span class="mini-value" data-time>00:00</span>
+          </div>
+          <div class="mini-stat"><span class="mini-label">MISTAKES</span><span class="mini-value" data-mistakes>♥ ♥
+              ♥</span></div>
+        </div>
+      </div>
+      <div class="difficulty" role="group" aria-label="Choose difficulty">
+        <span class="difficulty-label">CHOOSE YOUR LEVEL</span>
+        <button class="level" type="button" aria-pressed="true" data-level="Beginner">BEGINNER</button>
+        <button class="level" type="button" aria-pressed="false" data-level="Easy">EASY</button>
+        <button class="level" type="button" aria-pressed="false" data-level="Medium">MEDIUM</button>
+        <button class="level" type="button" aria-pressed="false" data-level="Hard">HARD</button>
+        <span class="badge puzzle-badge">PUZZLE 01</span>
+      </div>
+      <p class="instructions" aria-live="polite"><strong>HOW TO PLAY:</strong> Fill every row, column and 2×2 box with
+        1–4, using each number once. Select an empty square, then tap a number. To add pencil marks, turn NOTES on and
+        tap possible numbers; turn NOTES off to enter your answer.</p>
+      <div class="content">
+        <section class="board-wrap" aria-label="Sudoku puzzle">
+          <div class="grid" role="grid" aria-label="Sudoku grid"></div>
+          <div class="number-pad" aria-label="Choose a number">
+            <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button>
+          </div>
+        </section>
+        <aside class="side" aria-label="Game details and actions">
+          <h2>YOUR TOOLKIT</h2>
+          <div class="actions"><button class="action" type="button" data-notes-toggle aria-pressed="false">✎ &nbsp;
+              NOTES: OFF</button><button class="action" type="button" data-erase>⌫ &nbsp; ERASE</button><button
+              class="action primary" type="button" data-hint-toggle aria-expanded="false">✦ &nbsp; GET A
+              HINT</button><button class="action" type="button">Ⅱ &nbsp; PAUSE</button></div>
+          <div class="hint-card" data-hint-card hidden aria-live="polite"><strong>PIXEL TIP</strong><span
+              data-hint-copy>Select an empty square, then check which numbers are missing from its row, column, and
+              box.</span></div>
+        </aside>
+      </div>
+      <footer class="foot">TAKE YOUR TIME · FIND YOUR FLOW · YOU'VE GOT THIS</footer>
+    </main>
+    <section class="outcome loss" aria-label="Game over screen" hidden>
+      <div class="outcome-content">
+        <p class="welcome-kicker">SUDOKU T!ME</p><svg class="sign-hanger" viewBox="0 0 360 180" aria-hidden="true">
+          <path
+            d="M10 175H30V155H50V135H70V115H90V95H110V75H130V55H150V35H170V15H190V35H210V55H230V75H250V95H270V115H290V135H310V155H330V175H350"
+            fill="none" stroke="var(--wine)" stroke-width="18" stroke-linejoin="miter" stroke-linecap="square" />
+        </svg>
+        <div class="outcome-sign">GAME<br>OVER</div>
+        <p class="outcome-copy">That puzzle was a tough one. Take a breath and give it another try.</p>
+        <div class="outcome-actions"><button class="outcome-action primary" type="button" data-replay>TRY
+            AGAIN</button><button class="outcome-action" type="button" data-end-game>END GAME</button></div>
+      </div>
+    </section>
+    <section class="outcome win" aria-label="Congratulations screen" hidden>
+      <div class="outcome-content">
+        <p class="welcome-kicker">SUDOKU T!ME</p><svg class="sign-hanger" viewBox="0 0 360 180" aria-hidden="true">
+          <path
+            d="M10 175H30V155H50V135H70V115H90V95H110V75H130V55H150V35H170V15H190V35H210V55H230V75H250V95H270V115H290V135H310V155H330V175H350"
+            fill="none" stroke="var(--wine)" stroke-width="18" stroke-linejoin="miter" stroke-linecap="square" />
+        </svg>
+        <div class="outcome-sign">PUZZLE<br>SOLVED!</div>
+        <p class="outcome-copy">Congratulations! Every square is in its place. Nicely done!</p>
+        <div class="outcome-actions"><button class="outcome-action primary" type="button" data-next-game>NEXT GAME
+            →</button><button class="outcome-action" type="button" data-end-game>END GAME</button></div>
+      </div>
+    </section>
+
+    <section class="outcome thanks" aria-label="Thank you for playing" hidden>
+      <div class="outcome-content thanks-content">
+        <p class="welcome-kicker">SUDOKU T!ME</p>
+        <div class="thanks-art" aria-hidden="true">
+          <svg class="thanks-heart" viewBox="0 0 64 64">
+            <path d="M8 16h8V8h16v8h8V8h16v8h8v16h-8v8h-8v8h-8v8h-8v-8h-8v-8h-8V32H8z" />
+          </svg>
+        </div>
+        <h1 class="thanks-title">THANKS FOR PLAYING!</h1>
+        <p class="outcome-copy">Your support means a lot. I hope you enjoyed the game and had fun solving the puzzles.
+          Keep your brain sharp and come back for more!<br>-ZYTIE
+        </p>
+        <div class="outcome-actions"><button class="outcome-action primary" type="button" data-return-game>RETURN TO
+            GAME</button></div>
+      </div>
+    </section>
+
+  </div>
+  <script src="./script.js" defer></script>
+</body>
+
+</html>
