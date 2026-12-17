@@ -536,8 +536,9 @@ body.dark-mode {
   position: relative;
 }
 
-#cairo-sudoku .cell:nth-child(3n) {
-  border-right: 2px solid var(--edge);
+#cairo-sudoku .cell:nth-child(9n+3),
+#cairo-sudoku .cell:nth-child(9n+6) {
+  border-right: 3px solid var(--edge);
 }
 
 #cairo-sudoku .mini-grid .cell {
@@ -1222,5 +1223,68 @@ body.dark-mode .wall-decor {
 
   #cairo-sudoku .thanks .outcome-action {
     width: 100%;
+  }
+}
+
+/* Mobile layout: keep the 9-number keypad comfortable to tap and prevent sideways overflow. */
+@media (max-width: 620px) {
+  #cairo-sudoku {
+    width: 100%;
+    padding: 8px;
+  }
+
+  #cairo-sudoku .game {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+    overflow: visible;
+  }
+
+  #cairo-sudoku .content {
+    gap: 12px;
+    padding-top: 10px;
+  }
+
+  #cairo-sudoku .board-wrap {
+    width: 100%;
+    max-width: min(100%, 520px);
+  }
+
+  #cairo-sudoku .number-pad:not(.mini-pad) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 420px;
+    gap: 8px;
+    margin: 10px auto 0;
+  }
+
+  #cairo-sudoku .number-pad button {
+    min-width: 0;
+    min-height: 48px;
+    font-size: clamp(20px, 5vw, 25px);
+  }
+
+  #cairo-sudoku .difficulty {
+    gap: 7px;
+  }
+
+  #cairo-sudoku .level {
+    padding: 9px 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  #cairo-sudoku .mini-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 8px;
+  }
+
+  #cairo-sudoku .mini-value {
+    align-self: flex-end;
+  }
+
+  #cairo-sudoku .number-pad.mini-pad button {
+    min-height: 46px;
   }
 }
