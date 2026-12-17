@@ -509,7 +509,8 @@ body.dark-mode {
   display: grid;
   width: 100%;
   max-width: 640px;
-  grid-template-columns: repeat(9, 1fr);
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(9, minmax(0, 1fr));
   border: 3px solid var(--edge);
   background: var(--edge);
   gap: 1px;
@@ -517,7 +518,8 @@ body.dark-mode {
 }
 
 #cairo-sudoku .grid.mini-grid {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
 }
 
 #cairo-sudoku .mini-grid .cell:nth-child(n+5):nth-child(-n+8),
@@ -1286,5 +1288,44 @@ body.dark-mode .wall-decor {
 
   #cairo-sudoku .number-pad.mini-pad button {
     min-height: 46px;
+  }
+}
+
+
+/* iPhone-sized outcomes: keep the sign and actions together without an oversized blank card. */
+@media (max-width: 620px) {
+  #cairo-sudoku .outcome:not(.thanks) {
+    width: calc(100vw - 32px);
+    min-height: auto;
+    padding: 22px 16px;
+  }
+
+  #cairo-sudoku .outcome:not(.thanks) .outcome-content { width: 100%; }
+
+  #cairo-sudoku .outcome:not(.thanks) .sign-hanger {
+    width: min(300px, 62vw);
+    margin-bottom: 0;
+  }
+
+  #cairo-sudoku .outcome:not(.thanks) .outcome-sign {
+    width: min(400px, 85vw);
+    min-width: 0;
+    margin-bottom: 16px;
+    padding: 16px 22px;
+    font-size: clamp(36px, 10vw, 54px);
+  }
+
+  #cairo-sudoku .outcome:not(.thanks) .outcome-copy {
+    margin-bottom: 18px;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  #cairo-sudoku .outcome:not(.thanks) .outcome-actions { gap: 8px; }
+
+  #cairo-sudoku .outcome:not(.thanks) .outcome-action {
+    min-height: 48px;
+    padding: 10px 12px;
+    font-size: 13px;
   }
 }
