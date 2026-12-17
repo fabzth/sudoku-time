@@ -40,6 +40,52 @@
   }));
 
   const shuffle = values => values.slice().sort(() => Math.random() - 0.5);
+
+  function countSolutions(board, size, box, nodeLimit = 4000) {
+    const rowMasks = Array(size).fill(0);
+    const columnMasks = Array(size).fill(0);
+    const boxMasks = Array(size).fill(0);
+    const boxAt = (row, column) => Math.floor(row / box) * box + Math.floor(column / box);
+    for (let row = 0; row < size; row++) {
+      for (let column = 0; column < size; column++) {
+        const value = board[row][column];
+        if (!value) continue;
+        const bit = 1 << (value - 1), boxIndex = boxAt(row, column);
+        if ((rowMasks[row] & bit) || (columnMasks[column] & bit) || (boxMasks[boxIndex] & bit)) return 0;
+        rowMasks[row] |= bit; columnMasks[column] |= bit; boxMasks[boxIndex] |= bit;
+      }
+    }
+    const fullMask = (1 << size) - 1;
+    let solutions = 0, visited = 0, stopped = false;
+    function solve() {
+      if (solutions > 1 || stopped) return;
+      if (++visited > nodeLimit) { stopped = true; return; }
+      let bestRow = -1, bestColumn = -1, bestOptions = 0, fewest = size + 1;
+      for (let row = 0; row < size; row++) {
+        for (let column = 0; column < size; column++) {
+          if (board[row][column]) continue;
+          const options = fullMask & ~(rowMasks[row] | columnMasks[column] | boxMasks[boxAt(row, column)]);
+          let count = 0;
+          for (let bits = options; bits; bits &= bits - 1) count++;
+          if (!count) return;
+          if (count < fewest) { bestRow = row; bestColumn = column; bestOptions = options; fewest = count; }
+        }
+      }
+      if (bestRow < 0) { solutions++; return; }
+      const boxIndex = boxAt(bestRow, bestColumn);
+      for (let options = bestOptions; options; options &= options - 1) {
+        const bit = options & -options;
+        board[bestRow][bestColumn] = 32 - Math.clz32(bit);
+        rowMasks[bestRow] |= bit; columnMasks[bestColumn] |= bit; boxMasks[boxIndex] |= bit;
+        solve();
+        board[bestRow][bestColumn] = 0;
+        rowMasks[bestRow] ^= bit; columnMasks[bestColumn] ^= bit; boxMasks[boxIndex] ^= bit;
+        if (solutions > 1 || stopped) break;
+      }
+    }
+    solve();
+    return stopped ? 0 : solutions;
+  }
   function createPuzzle(levelName, advanceNumber = false) {
     currentLevel = levelName;
     if (advanceNumber) puzzleNumber += 1;
@@ -50,13 +96,36 @@
     const rows = shuffle(groups).flatMap(group => shuffle(groups).map(offset => group * box + offset));
     const columns = shuffle(groups).flatMap(group => shuffle(groups).map(offset => group * box + offset));
     const digits = shuffle(Array.from({ length: size }, (_, index) => index + 1));
-    solution = rows.map(row => columns.map(column => digits[(box * (row % box) + Math.floor(row / box) + column) % size]));
-    puzzle = solution.map(row => row.slice());
-    const clueCounts = { Beginner: 8, Easy: 40, Medium: 34, Hard: 28 };
-    const removeCount = size * size - (clueCounts[levelName] || 40);
-    shuffle(Array.from({ length: size * size }, (_, index) => index)).slice(0, removeCount).forEach(index => {
-      puzzle[Math.floor(index / size)][index % size] = 0;
-    });
+    const clueTargets = { Beginner: 8, Easy: 40, Medium: 33, Hard: 24 };
+    const target = clueTargets[levelName] || 40;
+    let bestSolution = rows.map(row => columns.map(column => digits[(box * (row % box) + Math.floor(row / box) + column) % size]));
+    let bestPuzzle = bestSolution.map(row => row.slice());
+    let bestClueCount = size * size + 1;
+    for (let attempt = 0; attempt < (size === 4 ? 2 : 3); attempt++) {
+      const candidateSolution = attempt === 0 ? bestSolution : (() => {
+        const nextRows = shuffle(groups).flatMap(group => shuffle(groups).map(offset => group * box + offset));
+        const nextColumns = shuffle(groups).flatMap(group => shuffle(groups).map(offset => group * box + offset));
+        const nextDigits = shuffle(Array.from({ length: size }, (_, index) => index + 1));
+        return nextRows.map(row => nextColumns.map(column => nextDigits[(box * (row % box) + Math.floor(row / box) + column) % size]));
+      })();
+      const candidate = candidateSolution.map(row => row.slice());
+      let clues = size * size;
+      for (const index of shuffle(Array.from({ length: size * size }, (_, i) => i))) {
+        if (clues <= target) break;
+        const row = Math.floor(index / size), column = index % size, value = candidate[row][column];
+        candidate[row][column] = 0;
+        if (countSolutions(candidate.map(line => line.slice()), size, box) === 1) clues--;
+        else candidate[row][column] = value;
+      }
+      if (clues < bestClueCount) {
+        bestClueCount = clues;
+        bestSolution = candidateSolution;
+        bestPuzzle = candidate.map(row => row.slice());
+      }
+      if (clues <= target) break;
+    }
+    solution = bestSolution;
+    puzzle = bestPuzzle;
     grid.classList.toggle('mini-grid', size === 4);
     numberPad.classList.toggle('mini-pad', size === 4);
     numberPad.innerHTML = Array.from({ length: size }, (_, index) => `<button type="button">${index + 1}</button>`).join('');
