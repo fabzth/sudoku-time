@@ -4,6 +4,10 @@
 
 Welcome to **Sudoku T!ME**! Take a breath, pick your level, and enjoy a cozy pixel-themed Sudoku puzzle.
 
+**Visit my game!**
+
+https://fabzth.github.io/sudoku-time/
+
 ## How to play
 
 - Choose a difficulty to start a puzzle.
