@@ -6,7 +6,7 @@ Welcome to **Sudoku T!ME**! Take a breath, pick your level, and enjoy a cozy pix
 
 **Visit my game!**
 
-https://fabzth.github.io/sudoku-time/
+https://sudoku-time.vercel.app
 
 ## How to play
 
